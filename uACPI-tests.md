@@ -44,6 +44,7 @@ Test `acpi` commit: [7bf9e42](https://github.com/martin-hughes/acpi/commit/7bf9e
 
 * [14/68] infinite-recursion.aml:Infinite recursion eventually ends FAILED in 0.53s - we return an error, whereas uACPI attempts to continue parsing
 * [17/68] osi.aml:_OSI works correctly FAILED in 0.08s - the test detects that it is not running in uACPI and errors out. `osi.aml` in the crate covers the same ground
+* [15/68] notifications-and-requests.aml:Notifications & Requests FAILED in 0.08s - upon receiving a Fatal op, we return a fatal error in an `AmlError`, whereas uACPI continues parsing.
 
 # Failing
 
@@ -57,7 +58,6 @@ Test `acpi` commit: [7bf9e42](https://github.com/martin-hughes/acpi/commit/7bf9e
 * [12/68] concat-res.aml:Concatenate Resources FAILED in 0.54s
 * [12/68] increment-fields.aml:Increment And Decrement Fields & Indices FAILED in 0.53s
 * [15/68] read-fields-on-deref.aml:DerefOf reads field objects FAILED in 0.07s
-* [15/68] notifications-and-requests.aml:Notifications & Requests FAILED in 0.08s
 * [17/68] read-from-deleted-field.aml:IO from deleted fields doesn't crash FAILED in 0.08s
 * [18/68] references-1.aml:Call-by-value w/ CopyObject() doesn't modify Local FAILED in 0.08s
 * [18/68] ref_modify_indirect.aml:Modify Local0 Using RefOf Local1 FAILED in 0.07s
@@ -386,41 +386,6 @@ STDOUT FOR read-fields-on-deref.aml:DerefOf reads field objects:
 	Test results: 0 passed, 1 failed
 	
 STDERR FOR read-fields-on-deref.aml:DerefOf reads field objects:
-```
-
-## notifications-and-requests.aml
-
-```
-STDOUT FOR notifications-and-requests.aml:Notifications & Requests:
-	
-	Intel ACPI Component Architecture
-	ASL+ Optimizing Compiler/Disassembler version 20251212
-	Copyright (c) 2000 - 2025 Intel Corporation
-	
-	Testing AML file: "C:\\Programming\\uACPI\\tests\\bin\\notifications-and-requests.aml"... Failed (ParseFail(FatalErrorEncountered))
-	Namespace: 
-	    \:
-	    ├── FATL: Method
-	    ├── MAIN: Method
-	    ├── PSP_: Device
-	    │   └── _HID: String("ACPI0000")
-	    ├── _GL_: Mutex
-	    ├── _OSI: NativeMethod
-	    ├── _OS_: String("Microsoft Windows NT")
-	    ├── _REV: Integer(2)
-	    ├── _GPE:
-	    ├── _PR_:
-	    ├── _SB_:
-	    ├── _SI_:
-	    └── _TZ_:
-	
-	Summary:
-		C:\Programming\uACPI\tests\bin\notifications-and-requests.aml: PARSE FAIL
-	
-	Test results: 0 passed, 1 failed
-	
-STDERR FOR notifications-and-requests.aml:Notifications & Requests:
-	 ERROR acpi > Fatal error while executing AML (encountered DefFatalOp). fatal_type = 255, fatal_code = 3735928559, fatal_arg = 14627333968188333741
 ```
 
 ## read-from-deleted-field.aml
