@@ -42,7 +42,8 @@ Test `acpi` commit: [7bf9e42](https://github.com/martin-hughes/acpi/commit/7bf9e
 
 # Expected Failures:
 
-* [14/68] infinite-recursion.aml:Infinite recursion eventually ends FAILED in 0.53s
+* [14/68] infinite-recursion.aml:Infinite recursion eventually ends FAILED in 0.53s - we return an error, whereas uACPI attempts to continue parsing
+* [17/68] osi.aml:_OSI works correctly FAILED in 0.08s - the test detects that it is not running in uACPI and errors out. `osi.aml` in the crate covers the same ground
 
 # Failing
 
@@ -58,7 +59,6 @@ Test `acpi` commit: [7bf9e42](https://github.com/martin-hughes/acpi/commit/7bf9e
 * [15/68] read-fields-on-deref.aml:DerefOf reads field objects FAILED in 0.07s
 * [15/68] notifications-and-requests.aml:Notifications & Requests FAILED in 0.08s
 * [17/68] read-from-deleted-field.aml:IO from deleted fields doesn't crash FAILED in 0.08s
-* [17/68] osi.aml:_OSI works correctly FAILED in 0.08s
 * [18/68] references-1.aml:Call-by-value w/ CopyObject() doesn't modify Local FAILED in 0.08s
 * [18/68] ref_modify_indirect.aml:Modify Local0 Using RefOf Local1 FAILED in 0.07s
 * [19/68] references-7.aml:ArgX non-reference is rebindable FAILED in 0.08s
@@ -452,38 +452,6 @@ STDOUT FOR read-from-deleted-field.aml:IO from deleted fields doesn't crash:
 	Test results: 0 passed, 1 failed
 	
 STDERR FOR read-from-deleted-field.aml:IO from deleted fields doesn't crash:
-```
-
-## osi.aml
-
-```
-STDOUT FOR osi.aml:_OSI works correctly:
-	
-	Intel ACPI Component Architecture
-	ASL+ Optimizing Compiler/Disassembler version 20251212
-	Copyright (c) 2000 - 2025 Intel Corporation
-	
-	Testing AML file: "C:\\Programming\\uACPI\\tests\\bin\\osi.aml"... Failed (ParseFail(ObjectNotOfExpectedType { expected: String, got: Reference }))
-	Namespace: 
-	    \:
-	    ├── CHEK: Method
-	    ├── MAIN: Method
-	    ├── _GL_: Mutex
-	    ├── _OSI: NativeMethod
-	    ├── _OS_: String("Microsoft Windows NT")
-	    ├── _REV: Integer(2)
-	    ├── _GPE:
-	    ├── _PR_:
-	    ├── _SB_:
-	    ├── _SI_:
-	    └── _TZ_:
-	
-	Summary:
-		C:\Programming\uACPI\tests\bin\osi.aml            : PARSE FAIL
-	
-	Test results: 0 passed, 1 failed
-	
-STDERR FOR osi.aml:_OSI works correctly:
 ```
 
 ## references-1.aml
