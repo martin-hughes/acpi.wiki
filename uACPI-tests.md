@@ -1,11 +1,13 @@
 A list of the uACPI test cases and their status when run on the `acpi` crate.
 
-Test `acpi` commit: [7bf9e42](https://github.com/martin-hughes/acpi/commit/7bf9e4210d7b34576c0295cf3941e2ac71932ba3)
+Test `acpi` commit: [c0edece](https://github.com/martin-hughes/acpi/commit/c0edecef62bcac6ce3f783540099190bafadadda)
 
 # Passing
 
+These tests pass when run using the uACPI test runner:
+
 * [1/68] address-spaces-work.aml:Support for various address spaces works OK in 0.53s
-* [2/68] copy-object-self.aml:CopyObject on yourself works OK in 0.53s
+* [2/68] copy-object-self.aml:CopyObject on yourself works OK in 0.53s - although I think this is a false positive.
 * [3/68] eval-supports-plain-objects.aml:Eval supports plain objects OK in 0.52s
 * [4/68] mutex-2.aml:Out of order mutex release OK in 0.52s
 * [5/68] mutex-1.aml:Automatic mutex release OK in 0.52s
@@ -78,6 +80,49 @@ Test `acpi` commit: [7bf9e42](https://github.com/martin-hughes/acpi/commit/7bf9e
 * [34/68] 2080-buffer-reads.aml:(generated) Reads from buffer fields FAILED in 0.06s
 * [35/68] to-integer.aml:ToInteger produces correct results FAILED in 0.07s
 * [35/68] unresolved-paths.aml:Unresolved paths don't error out when needed FAILED in 0.07s
+
+# Not tested
+
+These tests were added after I checked the files above:
+
+* tests/test-cases/bad-opcodes.asl
+* tests/test-cases/duplicate-fields-existing-name.asl
+* tests/test-cases/duplicate-fields.asl
+* tests/test-cases/empty-buffer-conversions.asl
+* tests/test-cases/empty-buffer-fields.asl
+* tests/test-cases/empty-buffers.asl
+* tests/test-cases/empty-fields.asl
+* tests/test-cases/event-api-vs-work.asl
+* tests/test-cases/event-reset.asl
+* tests/test-cases/field-io-vs-copy-object.asl
+* tests/test-cases/fields-are-never-replaced.asl
+* tests/test-cases/global-lock-is-shared-with-firmware.asl
+* tests/test-cases/gpe-block-without-fadt-gpes.asl
+* tests/test-cases/gpe-blocks.asl
+* tests/test-cases/gpe-handlers.asl
+* tests/test-cases/gpe-wake.asl
+* tests/test-cases/index-bank-fields.asl
+* tests/test-cases/index-references.asl
+* tests/test-cases/io-port-filter.asl
+* tests/test-cases/named-references-are-aliases.asl
+* tests/test-cases/notify-handlers-vs-work.asl
+* tests/test-cases/notify-install-oom.asl
+* tests/test-cases/package-reference-cycle.asl
+* tests/test-cases/pci-config-write-filter.asl
+* tests/test-cases/pci-devices-below-bridges.asl
+* tests/test-cases/pci-regions-track-bridges.asl
+* tests/test-cases/reference-cycle-check-shared-objects.asl
+* tests/test-cases/reference-cycle-via-reg.asl
+* tests/test-cases/reg-disconnect-access.asl
+* tests/test-cases/reg-orphan-ec.asl
+* tests/test-cases/reg-vs-copy-object.asl
+* tests/test-cases/state-reset-vs-gpes.asl
+* tests/test-cases/state-reset-vs-notifications.asl
+* tests/test-cases/store-via-argx-to-namespace-objects.asl
+* tests/test-cases/string-and-buffer-stores-to-fields.asl
+* tests/test-cases/sync-objects-vs-copy-object.asl
+* tests/test-cases/while-break-deep.asl
+* tests/test-cases/while-continue-deep.asl
 
 ## bogus-pci.aml
 
